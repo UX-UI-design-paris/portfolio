@@ -54,6 +54,12 @@
           continue;
         }
         if (lname.indexOf('hint-') === 0) continue;
+        var whole = only(at.value);
+        if (whole && !/^(aria|data)-/.test(lname)) {
+          var wv = lookup(whole, scopes);
+          if (wv === false || wv == null) continue;
+          if (wv === true) { el.setAttribute(name, ''); continue; }
+        }
         el.setAttribute(name, interp(at.value, scopes));
       }
       var inner = tag === 'template' ? n.content : n;
