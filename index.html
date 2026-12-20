@@ -18,13 +18,14 @@ a{color:inherit}
 .nv .tip{left:calc(100% + 12px);top:50%;transform:translateY(-50%)}
 .tb .tip{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 .nv:hover .tip,.nv:focus-visible .tip,.tb:hover .tip,.tb:focus-visible .tip{opacity:1}
-.helppop{position:absolute;top:calc(100% + 10px);left:0;z-index:25;width:300px;max-width:calc(100vw - 48px);box-sizing:border-box;background:var(--accent);color:var(--on-accent);border-radius:14px;padding:12px 40px 12px 14px;font-size:13px;line-height:1.45;font-weight:500;box-shadow:0 12px 28px rgba(20,10,50,.22)}
-.helppop::before{content:"";position:absolute;top:-6px;left:22px;width:12px;height:12px;background:var(--accent);transform:rotate(45deg);border-radius:2px}
-.helppop button{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.85}
-.helppop button:hover{opacity:1;background:rgba(255,255,255,.16)}
 .info{position:relative;display:inline-flex}
 .info .pop{top:calc(100% + 8px);left:-8px;width:260px;white-space:normal;line-height:1.45;font-weight:500;padding:10px 12px;border-radius:12px}
 .info:hover .pop,.info:focus-within .pop{opacity:1}
+.info .pop::before{content:"";position:absolute;top:-5px;left:16px;width:10px;height:10px;background:var(--text);transform:rotate(45deg);border-radius:2px}
+.info .pop.open{opacity:1;pointer-events:auto;padding-right:36px}
+.info .pop .popx{position:absolute;top:5px;right:5px;width:26px;height:26px;border:0;border-radius:999px;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.8}
+.info .pop .popx:hover{opacity:1;background:rgba(127,127,127,.25)}
+@media (max-width:700px){.info .pop::before{left:50%;margin-left:-5px}}
 @media (max-width:700px){.info .pop{left:50%;transform:translateX(-50%);width:min(260px,calc(100vw - 48px))}}
 .mg{--h2:clamp(260px,calc((100vh - 188px) * 0.426),390px);--h1:clamp(314px,calc(100vh - 188px - var(--h2)),520px)}
 .r1{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;min-height:var(--h1)}
@@ -180,11 +181,8 @@ header{position:sticky;top:0;z-index:40}
               <h2 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em"><span class="t-fr">Compétences</span><span class="t-en">Skills</span></h2>
               <span class="info">
                 <button type="button" aria-label="Comment utiliser ce widget" data-en-aria-label="How to use this widget" aria-describedby="skills-help" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: help"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></button>
-                <span id="skills-help" class="tip pop" role="tooltip"><span class="t-fr">Survolez une compétence pour voir les apps où je l'ai utilisée, cliquez pour la garder affichée.</span><span class="t-en">Hover over a skill to see the apps where I used it, click to keep it displayed.</span></span>
+                <span id="skills-help" class="tip pop {{helpCls}}" role="tooltip"><span class="t-fr">Survolez une compétence pour voir les apps où je l'ai utilisée, cliquez pour la garder affichée.</span><span class="t-en">Hover over a skill to see the apps where I used it, click to keep it displayed.</span><template data-sc="if" value="{{showHelp}}" hint-placeholder-val="{{ true }}"><button type="button" class="popx" onClick="{{closeHelp}}" aria-label="Fermer l'aide" data-en-aria-label="Close help"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></template></span>
               </span>
-              <template data-sc="if" value="{{showHelp}}" hint-placeholder-val="{{ true }}">
-                <div class="helppop" role="note"><span class="t-fr">Survolez une compétence pour voir dans quelles apps je l'ai utilisée. Cliquez dessus pour garder la sélection.</span><span class="t-en">Hover over a skill to see which apps I used it in. Click it to keep the selection.</span><button type="button" onClick="{{closeHelp}}" aria-label="Fermer l'aide" data-en-aria-label="Close help"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-              </template>
             </div>
             <template data-sc="if" value="{{hasActive}}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; align-items: center; gap: 6px; font-size: 13px">
@@ -344,6 +342,7 @@ class Component extends DCLogic {
       hasActive: !!active, noActive: !active, hasSelected: !!selected,
       activeLabel: active ? _T(active) : '', activeCount,
       showHelp: !(this.state||{}).helpOff,
+      helpCls: (this.state||{}).helpOff ? '' : 'open',
       closeHelp: () => { try { localStorage.setItem('pf-skills-help', 'off'); } catch (e) {} this.setState({ helpOff: true }); },
       clear: () => this.setState({ skill: null, hover: null })
     };
