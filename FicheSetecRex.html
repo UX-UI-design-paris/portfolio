@@ -50,6 +50,9 @@ header{position:sticky;top:0;z-index:40}
 [data-lang="en"] .t-fr{display:none}
 [data-theme="dark"] main img:not(.avatar):not([alt^="Portrait"]):not([alt^="Logo"]){filter:brightness(.82) contrast(.96)}
 
+.toback{position:fixed;left:112px;bottom:24px;z-index:51;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 12px 32px rgba(23,20,42,.18);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .2s,transform .2s}
+.toback:hover{background:var(--surface2)}
+@media (max-width:700px){.toback{left:12px;bottom:84px}}
 </style>
 <noscript><style>#dc-root{display:none}</style></noscript>
 </head>
@@ -122,6 +125,7 @@ header{position:sticky;top:0;z-index:40}
       </nav>
     </main>
   </div>
+  <a class="toback" href="Projets.html" tabindex="{{topTab}}" style="opacity: {{topOp}}; pointer-events: {{topPe}}; transform: translateY({{topY}})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg><span class="t-fr">Projets</span><span class="t-en">Projects</span></a>
   <button type="button" class="totop" onClick="{{scrollTop}}" aria-label="Revenir en haut de la page" data-en-aria-label="Back to top" tabindex="{{topTab}}" style="opacity: {{topOp}}; pointer-events: {{topPe}}; transform: translateY({{topY}})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 </div>
 </x-dc>
